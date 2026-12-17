@@ -65,10 +65,10 @@ export function HomePage() {
         </ul>
       </nav>
 
-      <PlannedNotice stage="Etapas 4 e 5">
+      <PlannedNotice stage="Etapa 5">
         <p>
           "Continuar de onde parou", a última aula acessada e o progresso aparecem aqui
-          quando os exercícios e o banco de dados local estiverem prontos.
+          quando o registro de progresso e histórico estiver pronto.
         </p>
       </PlannedNotice>
     </>

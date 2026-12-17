@@ -3,6 +3,28 @@
 Todas as mudanças relevantes do projeto. Formato baseado em
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.4.0] — 2026-12-17
+
+### Adicionado
+- Etapa 4: seis exercícios reflexivos, um para cada foco da especificação. O
+  primeiro é o exemplo da especificação sobre hedonismo, niilismo e responsabilidade.
+- Cada exercício pede tese, justificativa, objeção e resposta à objeção, além de
+  perguntas próprias do tema.
+- Respostas salvas automaticamente no aparelho (IndexedDB, biblioteca `idb`),
+  com indicação de "salvo", "salvando" e erro com botão para tentar de novo.
+- Ao concluir:
+  - retorno estrutural, que verifica só a forma e diz claramente que não avalia
+    as ideias;
+  - autoavaliação com os critérios da seção 4.1, que também fica salva;
+  - perspectivas para comparar e armadilhas conceituais;
+  - histórico de até 10 versões concluídas.
+- Apagar a resposta pede confirmação.
+- A lista de exercícios mostra o andamento (não iniciado, em andamento,
+  concluído), e as aulas mostram seus exercícios.
+- `docs/dados-locais.md` e seção de exercícios em `docs/conteudo.md`.
+- Testes do banco local, do retorno, do conteúdo dos exercícios e do fluxo
+  completo, incluindo a falha de armazenamento. Total: 141 testes.
+
 ## [0.3.0] — 2026-12-17
 
 ### Adicionado

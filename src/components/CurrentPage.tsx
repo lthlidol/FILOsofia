@@ -1,5 +1,6 @@
 import { DictionaryEntryPage } from '../pages/DictionaryEntryPage'
 import { DictionaryPage } from '../pages/DictionaryPage'
+import { ExercisePage } from '../pages/ExercisePage'
 import { ExercisesPage } from '../pages/ExercisesPage'
 import { HomePage } from '../pages/HomePage'
 import { LessonPage } from '../pages/LessonPage'
@@ -17,6 +18,8 @@ export function CurrentPage({ path }: { path: string }) {
   if (path === MORE_PATH) return <MorePage />
   const lesson = path.match(/^\/biblioteca\/([\w-]+)$/)
   if (lesson) return <LessonPage id={lesson[1]} />
+  const exercise = path.match(/^\/exercicios\/([\w-]+)$/)
+  if (exercise) return <ExercisePage id={exercise[1]} />
   const entry = path.match(/^\/dicionario\/([\w-]+)$/)
   if (entry) return <DictionaryEntryPage id={entry[1]} />
   switch (ROUTES.find((r) => r.path === path)?.id) {

@@ -51,8 +51,8 @@ Nenhum modelo será escolhido antes disso.
 | 1 | Fundação executável | feita (v0.1.0) |
 | 2 | Identidade visual e responsividade | feita (v0.2.0) |
 | 3 | Biblioteca e conteúdo inicial | feita (v0.3.0), conteúdo em rascunho |
-| 4 | Exercícios | próxima |
-| 5 | Banco de dados local (IndexedDB) | — |
+| 4 | Exercícios | feita (v0.4.0) |
+| 5 | Banco de dados local (IndexedDB) | próxima (base criada na Etapa 4) |
 | 6 | IA local (Ollama) | depende do hardware |
 | 7 | Android ↔ notebook na rede local | — |
 | 8 | PWA / offline | — |

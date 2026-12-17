@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react'
 import { Button } from '../components/Button'
 import { Link } from '../components/Link'
 import { PageHeader } from '../components/PageHeader'
-import { PlannedNotice } from '../components/PlannedNotice'
 import { ReferenceList } from '../components/ReferenceList'
 import { ReviewNotice } from '../components/ReviewNotice'
 import { StatusMessage } from '../components/StatusMessage'
 import { getEntry } from '../data/dictionary'
+import { exercisesForLesson } from '../data/exercises/catalog'
+import { KIND_LABEL } from '../data/exercises/criteria'
 import { getLessonMeta } from '../data/library/catalog'
 import { loadLesson } from '../data/library/loadLesson'
 import { getPhilosopher } from '../data/philosophers'
@@ -175,9 +176,17 @@ function LessonContent({ id, body }: { id: string; body: LessonBody }) {
 
       <section aria-labelledby="exercicios">
         <h2 id="exercicios">Exercícios</h2>
-        <PlannedNotice stage="Etapa 4">
-          <p>Os exercícios com registro de respostas serão ligados às aulas na próxima etapa.</p>
-        </PlannedNotice>
+        {exercisesForLesson(id).length > 0 ? (
+          <ul className="bullet-list">
+            {exercisesForLesson(id).map((ex) => (
+              <li key={ex.id}>
+                <Link to={`/exercicios/${ex.id}`}>{ex.title}</Link> <span className="muted">— {KIND_LABEL[ex.kind]}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="muted">Ainda não há exercícios ligados a esta aula.</p>
+        )}
       </section>
 
       <section aria-labelledby="referencias">
