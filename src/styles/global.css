@@ -14,6 +14,10 @@
   --font-title: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-ui: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
+  --danger: #e08a7e;
+  --success: #9cc59a;
+  --control-border: #767676;
+
   --radius: 10px;
   --sidebar-width: 15rem;
   --bottom-nav-height: 4rem;
@@ -51,6 +55,7 @@ h3 {
 
 h1 {
   font-size: clamp(1.6rem, 4vw, 2.2rem);
+  overflow-wrap: anywhere;
 }
 
 p {
@@ -97,7 +102,8 @@ ul {
   width: 100%;
   max-width: var(--reading-width);
   margin: 0 auto;
-  padding: 1.25rem 1rem calc(var(--bottom-nav-height) + 1.5rem + env(safe-area-inset-bottom));
+  padding: calc(1.25rem + env(safe-area-inset-top)) 1rem
+    calc(var(--bottom-nav-height) + 1.5rem + env(safe-area-inset-bottom));
 }
 
 .content:focus {
@@ -322,22 +328,158 @@ ul {
   border-radius: 999px;
 }
 
-.status-line {
-  display: flex;
+/* ---------- Botões ---------- */
+
+.btn {
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: #d4b682;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--divider);
+}
+
+.btn-secondary:not(:disabled):hover {
+  border-color: var(--accent);
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+/* ---------- Estados (carregando, erro, vazio, sucesso) ---------- */
+
+.status {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius);
+}
+
+.status-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  border: 1px solid currentColor;
+}
+
+.status-title {
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.status-body p:last-child {
+  margin-bottom: 0;
+}
+
+.status-actions {
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.status-error {
+  border-color: var(--danger);
+}
+
+.status-error .status-icon {
+  color: var(--danger);
+}
+
+.status-success .status-icon {
+  color: var(--success);
+}
+
+.status-loading .status-icon {
+  color: var(--accent);
+}
+
+/* ---------- Campos de formulário ---------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+.field-label {
+  font-weight: 600;
+}
+
+.field-hint {
+  margin: 0;
+  font-size: 0.875rem;
   color: var(--text-muted);
 }
 
-.status-dot {
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  background: var(--accent);
+.field-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
 }
 
-.status-dot.off {
-  background: #8a4b4b;
+textarea.field-input {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.field-input:focus-visible {
+  border-color: var(--accent);
+}
+
+.field-input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.field-error {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--danger);
 }
 
 /* Respeita a preferência do sistema por menos movimento. */

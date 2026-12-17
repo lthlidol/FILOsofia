@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { Link } from './Link'
 import { MORE_PATH, ROUTES } from '../routes'
 
@@ -16,6 +16,19 @@ export function Layout({ path, children }: LayoutProps) {
   const mobileItems = ROUTES.filter((r) => r.primaryOnMobile)
   const secondaryActive = ROUTES.some((r) => !r.primaryOnMobile && isActive(r.path, path))
   const moreActive = path === MORE_PATH || secondaryActive
+
+  // Ao trocar de página: volta ao topo e leva o foco ao conteúdo, para que
+  // teclado e leitores de tela comecem pela página nova (não na primeira carga).
+  const mainRef = useRef<HTMLElement>(null)
+  const firstRender = useRef(true)
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false
+      return
+    }
+    window.scrollTo(0, 0)
+    mainRef.current?.focus()
+  }, [path])
 
   return (
     <div className="app-shell">
@@ -50,7 +63,7 @@ export function Layout({ path, children }: LayoutProps) {
         </nav>
       </aside>
 
-      <main id="conteudo" className="content" tabIndex={-1}>
+      <main id="conteudo" ref={mainRef} className="content" tabIndex={-1}>
         {children}
       </main>
 

@@ -1,5 +1,6 @@
 import { PageHeader } from '../components/PageHeader'
 import { PlannedNotice } from '../components/PlannedNotice'
+import { StatusMessage } from '../components/StatusMessage'
 
 const MODES = [
   ['Professor', 'explica conceitos e autores'],
@@ -13,9 +14,9 @@ export function TutorPage() {
   return (
     <>
       <PageHeader title="Professor de IA" subtitle="Um modelo de linguagem rodando no seu próprio computador." />
-      <p className="status-line">
-        <span className="status-dot off" aria-hidden="true" /> Desconectado — a integração ainda não existe.
-      </p>
+      <StatusMessage kind="info" title="Desconectado">
+        <p>A integração com a IA ainda não existe; nenhuma mensagem é enviada.</p>
+      </StatusMessage>
       <PlannedNotice stage="Etapas 6 e 7">
         <p>
           O professor usará o Ollama, instalado à parte no notebook. Nenhuma resposta será
