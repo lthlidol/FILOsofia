@@ -1,0 +1,11 @@
+{
+  "appId": "io.github.lthlidol.filosofia",
+  "appName": "Filosofia",
+  "webDir": "dist",
+  "backgroundColor": "#121212",
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK"
+    }
+  }
+}

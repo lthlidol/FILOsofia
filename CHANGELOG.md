@@ -3,6 +3,20 @@
 Todas as mudanças relevantes do projeto. Formato baseado em
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.3.0] — 2026-12-17
+
+### Adicionado
+- Etapa 9, adiantada: projeto Android com Capacitor 8 e comando `npm run apk`,
+  que gera um APK assinado para Android 7 ou mais novo.
+- Ícone e tela de abertura com o Φ do app, em formato vetorial.
+- Botão "voltar" do Android retorna à tela anterior em vez de fechar o app.
+
+### Alterado
+- Node.js mínimo passa a ser o 22, exigido pelo Capacitor 8.
+
+### Privacidade
+- O backup automático do Android fica desligado, para os dados não saírem do aparelho.
+
 ## [0.2.0] — 2026-12-17
 
 ### Adicionado

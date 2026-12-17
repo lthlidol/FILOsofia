@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mesma paleta de src/styles/global.css. -->
+<resources>
+    <color name="background">#121212</color>
+    <color name="accent">#C5A46D</color>
+</resources>

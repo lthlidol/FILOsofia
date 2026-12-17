@@ -56,7 +56,7 @@ Nenhum modelo será escolhido antes disso.
 | 6 | IA local (Ollama) | depende do hardware |
 | 7 | Android ↔ notebook na rede local | — |
 | 8 | PWA / offline | — |
-| 9 | APK (Capacitor) | depende do Android SDK |
+| 9 | APK (Capacitor) | feita, adiantada (v0.3.0) |
 | 10 | Revisão final | — |
 
 ## Riscos
