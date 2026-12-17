@@ -1,1 +1,107 @@
-# FILOsofia
+# Filosofia
+
+Aplicativo pessoal de estudo de filosofia para **Android** e **notebook**:
+biblioteca de aulas, exercícios reflexivos, dicionário, caderno de anotações,
+progresso e um professor de IA **opcional**, executado localmente com o Ollama.
+
+Sem publicidade, sem assinatura, sem APIs pagas. Os dados ficam no aparelho.
+
+> **Estado atual: Etapa 1 — fundação.** A navegação e as 8 seções abrem, mas
+> ainda **não há conteúdo, exercícios, anotações nem IA**. Cada tela diz
+> claramente em que etapa a funcionalidade será feita. Ainda **não existe APK**
+> (Etapa 9). Veja o [CHANGELOG](CHANGELOG.md) e o
+> [relatório da Etapa 0](docs/etapa-0-relatorio.md).
+
+---
+
+## O que você precisa instalar (no notebook)
+
+| Ferramenta | Para quê | Onde obter |
+|---|---|---|
+| **Node.js 20 ou mais novo** (recomendado: 22 LTS) | rodar e montar o app | https://nodejs.org/ |
+| **Git** | baixar o código | https://git-scm.com/ |
+
+O `npm` vem junto com o Node.js. Para conferir se está tudo instalado, abra o
+terminal (no Windows: "Prompt de Comando" ou "PowerShell") e digite:
+
+```bash
+node -v
+```
+
+```bash
+npm -v
+```
+
+Os dois comandos devem mostrar um número de versão.
+
+## Como executar
+
+1. Baixe o projeto (só na primeira vez). O comando cria a pasta `FILOsofia`:
+
+   ```bash
+   git clone https://github.com/lthlidol/FILOsofia.git
+   ```
+
+2. Entre na pasta do projeto. **Todos os comandos abaixo são executados dentro dela:**
+
+   ```bash
+   cd FILOsofia
+   ```
+
+3. Instale as dependências (só na primeira vez ou quando o `package.json` mudar):
+
+   ```bash
+   npm install
+   ```
+
+4. Inicie o modo de desenvolvimento:
+
+   ```bash
+   npm run dev
+   ```
+
+   O terminal mostrará um endereço como `http://localhost:5173/`. Abra-o no
+   navegador. Para parar, volte ao terminal e aperte `Ctrl + C`.
+
+## Comandos disponíveis
+
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | abre o app em modo de desenvolvimento (recarrega ao salvar) |
+| `npm test` | executa os testes automáticos |
+| `npm run lint` | procura erros comuns no código |
+| `npm run build` | confere os tipos (TypeScript) e gera a versão final em `dist/` |
+| `npm run preview` | abre no navegador a versão gerada pelo `build` |
+
+## Tecnologias e por que foram escolhidas
+
+- **React + TypeScript + Vite**: definidas na especificação; o TypeScript
+  aponta erros antes de o app rodar.
+- **CSS simples** (sem Tailwind): menos dependências e menos configuração.
+- **Roteamento próprio por hash** (`#/biblioteca`): cerca de 40 linhas, sem
+  biblioteca extra, e funciona igual no navegador, offline e dentro do APK.
+- **Vitest + Testing Library** (apenas para desenvolvimento): testes automáticos.
+- **Fontes do sistema** por enquanto (nenhum download da internet).
+
+Previstas para etapas futuras: Dexie/IndexedDB (dados locais), Capacitor (APK),
+service worker (offline) e Ollama (IA local, instalado à parte).
+
+## Estrutura de pastas
+
+```text
+src/
+├── components/   peças reutilizáveis (layout, cabeçalho, avisos, link)
+├── pages/        uma página por seção do menu
+├── styles/       estilos globais (paleta e layout)
+├── router.ts     navegação por hash
+├── routes.ts     lista única das seções do menu
+├── App.tsx       junta o layout e a página atual
+└── main.tsx      ponto de entrada
+tests/            testes automáticos
+docs/             relatórios e decisões técnicas
+```
+
+## Privacidade
+
+Nenhum dado é enviado para a internet. Quando o professor de IA existir, as
+perguntas irão apenas para o computador que você configurar na sua rede local.
