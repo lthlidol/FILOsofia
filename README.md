@@ -6,9 +6,11 @@ progresso e um professor de IA **opcional**, executado localmente com o Ollama.
 
 Sem publicidade, sem assinatura, sem APIs pagas. Os dados ficam no aparelho.
 
-> **Estado atual: Etapa 2 — identidade visual.** A navegação e as 8 seções
-> abrem, com o visual definitivo, mas
-> ainda **não há conteúdo, exercícios, anotações nem IA**. Cada tela diz
+> **Estado atual: Etapa 3 — biblioteca.** Já funcionam a biblioteca (6 aulas,
+> com busca e filtros), o dicionário (18 termos, com busca) e a questão do dia.
+> O conteúdo é um **rascunho escrito com IA, aguardando revisão humana**
+> (veja [docs/conteudo.md](docs/conteudo.md)). Ainda
+> **não há exercícios, anotações, progresso nem IA**. Cada tela diz
 > claramente em que etapa a funcionalidade será feita. Ainda **não existe APK**
 > (Etapa 9). Veja o [CHANGELOG](CHANGELOG.md) e o
 > [relatório da Etapa 0](docs/etapa-0-relatorio.md).
@@ -95,8 +97,11 @@ service worker (offline) e Ollama (IA local, instalado à parte).
 
 ```text
 src/
-├── components/   peças reutilizáveis (layout, cabeçalho, avisos, link)
-├── pages/        uma página por seção do menu
+├── components/   peças reutilizáveis (layout, botões, avisos, referências…)
+├── data/         conteúdo: aulas, dicionário, filósofos (veja docs/conteudo.md)
+├── pages/        uma página por tela
+├── types/        formato dos dados de conteúdo
+├── utils/        funções auxiliares (busca sem acentos)
 ├── styles/       estilos globais (paleta e layout)
 ├── router.ts     navegação por hash
 ├── routes.ts     lista única das seções do menu

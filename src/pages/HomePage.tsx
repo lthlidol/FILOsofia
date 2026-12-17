@@ -1,6 +1,8 @@
+import { useEffect, useState } from 'react'
+import { Link } from '../components/Link'
 import { PageHeader } from '../components/PageHeader'
 import { PlannedNotice } from '../components/PlannedNotice'
-import { Link } from '../components/Link'
+import { getDailyQuestion, type DailyQuestion } from '../data/dailyQuestion'
 
 const SHORTCUTS = [
   { to: '/biblioteca', title: 'Biblioteca', text: 'Aulas por período e por área da filosofia.' },
@@ -9,6 +11,37 @@ const SHORTCUTS = [
   { to: '/professor', title: 'Professor de IA', text: 'Conversa com um modelo local (opcional).' },
 ]
 
+function DailyQuestionCard() {
+  const [daily, setDaily] = useState<DailyQuestion | null>(null)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    let active = true
+    getDailyQuestion()
+      .then((q) => active && setDaily(q))
+      .catch(() => active && setFailed(true))
+    return () => {
+      active = false
+    }
+  }, [])
+
+  if (failed) return null
+  return (
+    <section className="card daily" aria-labelledby="questao-do-dia" aria-busy={!daily}>
+      <h2 id="questao-do-dia" className="notice-tag">Questão do dia</h2>
+      {daily ? (
+        <>
+          <p className="daily-question">{daily.question}</p>
+          <p className="muted">
+            Para pensar com mais base: <Link to={`/biblioteca/${daily.lessonId}`}>{daily.lessonTitle}</Link>
+          </p>
+        </>
+      ) : (
+        <p className="muted">Carregando…</p>
+      )}
+    </section>
+  )
+}
+
 export function HomePage() {
   return (
     <>
@@ -16,6 +49,8 @@ export function HomePage() {
         title="Início"
         subtitle="Explicar, contextualizar, relacionar, questionar e argumentar."
       />
+
+      <DailyQuestionCard />
 
       <nav aria-label="Atalhos">
         <ul className="grid shortcuts">
@@ -30,11 +65,10 @@ export function HomePage() {
         </ul>
       </nav>
 
-      <PlannedNotice stage="Etapas 3 a 5">
+      <PlannedNotice stage="Etapas 4 e 5">
         <p>
-          "Continuar de onde parou", a última aula acessada, o progresso e a questão
-          reflexiva do dia aparecem aqui quando a biblioteca, os exercícios e o banco
-          de dados local estiverem prontos.
+          "Continuar de onde parou", a última aula acessada e o progresso aparecem aqui
+          quando os exercícios e o banco de dados local estiverem prontos.
         </p>
       </PlannedNotice>
     </>
