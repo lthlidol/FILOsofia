@@ -6,7 +6,8 @@ progresso e um professor de IA **opcional**, executado localmente com o Ollama.
 
 Sem publicidade, sem assinatura, sem APIs pagas. Os dados ficam no aparelho.
 
-> **Estado atual: Etapa 1 — fundação.** A navegação e as 8 seções abrem, mas
+> **Estado atual: Etapa 2 — identidade visual.** A navegação e as 8 seções
+> abrem, com o visual definitivo, mas
 > ainda **não há conteúdo, exercícios, anotações nem IA**. Cada tela diz
 > claramente em que etapa a funcionalidade será feita. Ainda **não existe APK**
 > (Etapa 9). Veja o [CHANGELOG](CHANGELOG.md) e o
@@ -81,7 +82,11 @@ Os dois comandos devem mostrar um número de versão.
 - **Roteamento próprio por hash** (`#/biblioteca`): cerca de 40 linhas, sem
   biblioteca extra, e funciona igual no navegador, offline e dentro do APK.
 - **Vitest + Testing Library** (apenas para desenvolvimento): testes automáticos.
-- **Fontes do sistema** por enquanto (nenhum download da internet).
+- **Fontes Playfair Display e Inter guardadas no próprio app** (`@fontsource`,
+  licença OFL). São cerca de 71 kB e não precisam de internet.
+- **axe-core** (apenas para desenvolvimento): testes automáticos de acessibilidade.
+
+Detalhes de cores, fontes, componentes e acessibilidade em [docs/design.md](docs/design.md).
 
 Previstas para etapas futuras: Dexie/IndexedDB (dados locais), Capacitor (APK),
 service worker (offline) e Ollama (IA local, instalado à parte).

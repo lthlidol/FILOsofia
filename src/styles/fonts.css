@@ -1,0 +1,31 @@
+/*
+ * Fontes guardadas dentro do app (sem download da internet).
+ * Arquivos vindos dos pacotes @fontsource (licença SIL Open Font License 1.1).
+ * Só o subconjunto "latin" (cobre todos os acentos do português) e só o
+ * formato woff2, suportado por todos os navegadores e WebViews atuais.
+ *   Playfair Display 600 — títulos (~23 kB)
+ *   Inter 400 e 600      — interface e leitura (~24 kB cada)
+ */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('@fontsource/playfair-display/files/playfair-display-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/inter/files/inter-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('@fontsource/inter/files/inter-latin-600-normal.woff2') format('woff2');
+}

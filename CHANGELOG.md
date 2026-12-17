@@ -3,6 +3,24 @@
 Todas as mudanças relevantes do projeto. Formato baseado em
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.2.0] — 2026-12-17
+
+### Adicionado
+- Etapa 2: fontes Playfair Display (títulos) e Inter (texto) guardadas no app,
+  só em `woff2` e só no subconjunto latino (~71 kB).
+- Componentes reutilizáveis: `Button`, `StatusMessage` (carregando, erro, vazio,
+  sucesso), `TextField` e `ErrorBoundary` (uma tela com erro não derruba o app).
+- Ao trocar de página, o foco vai para o conteúdo e a tela volta ao topo.
+- Respeito às áreas seguras do celular (entalhe e barra de gestos).
+- Testes de contraste das cores (WCAG AA), de acessibilidade com axe-core em
+  todas as páginas e dos novos componentes. Total: 57 testes.
+- `docs/design.md` com cores, fontes, componentes e resultados da verificação
+  em 7 larguras de tela.
+
+### Alterado
+- Estado "Desconectado" do Professor de IA passa a usar `StatusMessage`.
+- Borda dos campos de texto com contraste mínimo de 3:1.
+
 ## [0.1.0] — 2026-12-17
 
 ### Adicionado

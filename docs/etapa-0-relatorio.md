@@ -49,8 +49,8 @@ Nenhum modelo será escolhido antes disso.
 |---|---|---|
 | 0 | Inspeção e plano | feita |
 | 1 | Fundação executável | feita (v0.1.0) |
-| 2 | Identidade visual e responsividade | próxima |
-| 3 | Biblioteca e conteúdo inicial | — |
+| 2 | Identidade visual e responsividade | feita (v0.2.0) |
+| 3 | Biblioteca e conteúdo inicial | próxima |
 | 4 | Exercícios | — |
 | 5 | Banco de dados local (IndexedDB) | — |
 | 6 | IA local (Ollama) | depende do hardware |
