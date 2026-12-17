@@ -50,8 +50,8 @@ Nenhum modelo será escolhido antes disso.
 | 0 | Inspeção e plano | feita |
 | 1 | Fundação executável | feita (v0.1.0) |
 | 2 | Identidade visual e responsividade | feita (v0.2.0) |
-| 3 | Biblioteca e conteúdo inicial | próxima |
-| 4 | Exercícios | — |
+| 3 | Biblioteca e conteúdo inicial | feita (v0.3.0), conteúdo em rascunho |
+| 4 | Exercícios | próxima |
 | 5 | Banco de dados local (IndexedDB) | — |
 | 6 | IA local (Ollama) | depende do hardware |
 | 7 | Android ↔ notebook na rede local | — |

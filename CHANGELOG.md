@@ -3,6 +3,31 @@
 Todas as mudanças relevantes do projeto. Formato baseado em
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.3.0] — 2026-12-17
+
+### Adicionado
+- Etapa 3: biblioteca com 6 aulas iniciais:
+  - Sócrates e o método de perguntar;
+  - hedonismo e Epicuro;
+  - estoicismo;
+  - utilitarismo;
+  - niilismo;
+  - existencialismo e absurdo.
+- Cada aula traz introdução, aprofundamento, contexto histórico, exemplos,
+  citações com fonte, relações, conceitos-chave, filósofos, perguntas para refletir
+  e referências.
+- O texto de cada aula é carregado só quando ela é aberta (um arquivo por aula, cerca de 6 kB).
+- Busca sem acentos e filtros por período e por área na biblioteca, com estado
+  vazio e botão para limpar.
+- Dicionário com 18 termos: busca e página de verbete com explicação, exemplo,
+  relacionados, autores e "onde estudar".
+- Questão do dia na tela inicial, tirada das aulas locais, sem internet.
+- Aviso "Rascunho: revisão humana pendente" em aulas e verbetes. Toda referência
+  está marcada "a conferir".
+- `docs/conteudo.md`: organização do conteúdo e roteiro de revisão.
+- Testes de integridade do conteúdo, da busca, da biblioteca, do dicionário e da
+  questão do dia, além do axe nas telas novas. Total: 112 testes.
+
 ## [0.2.0] — 2026-12-17
 
 ### Adicionado

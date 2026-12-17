@@ -11,12 +11,21 @@ function goTo(path: string) {
   })
 }
 
-const PATHS = [...ROUTES.map((r) => r.path), MORE_PATH, '/nao-existe']
+const PATHS = [
+  ...ROUTES.map((r) => r.path),
+  MORE_PATH,
+  '/nao-existe',
+  '/biblioteca/existencialismo',
+  '/biblioteca/nao-existe',
+  '/dicionario/hedonismo',
+]
 
 describe('acessibilidade (axe-core)', () => {
   it.each(PATHS)('a página %s não tem violações', async (path) => {
     const { container } = render(<App />)
     goTo(path)
+    if (path === '/biblioteca/existencialismo') await screen.findByRole('heading', { name: 'Referências' })
+    if (path === '/') await screen.findByText(/Para pensar com mais base/)
     const result = await axe.run(container, {
       // jsdom não calcula cores nem layout; o contraste é testado em contrast.test.ts.
       rules: { 'color-contrast': { enabled: false } },
