@@ -6,14 +6,14 @@ progresso e um professor de IA **opcional**, executado localmente com o Ollama.
 
 Sem publicidade, sem assinatura, sem APIs pagas. Os dados ficam no aparelho.
 
-> **Estado atual: Etapa 4 — exercícios.** Já funcionam a biblioteca (6 aulas,
-> com busca e filtros), o dicionário (18 termos), a questão do dia e
-> 6 exercícios reflexivos com respostas salvas no aparelho.
+> **Estado atual: Etapa 5 — dados locais.** Já funcionam a biblioteca (6 aulas,
+> com busca e filtros), o dicionário (18 termos), a questão do dia,
+> 6 exercícios reflexivos, o caderno de anotações, o progresso e histórico de
+> estudo e o backup em JSON. Tudo fica salvo só no aparelho
+> (veja [docs/dados-locais.md](docs/dados-locais.md)).
 > O conteúdo é um **rascunho escrito com IA, aguardando revisão humana**
-> (veja [docs/conteudo.md](docs/conteudo.md)). Ainda
-> **não há caderno, progresso, backup nem IA**. Cada tela diz
-> claramente em que etapa a funcionalidade será feita. Ainda **não existe APK**
-> (Etapa 9). Veja o [CHANGELOG](CHANGELOG.md) e o
+> (veja [docs/conteudo.md](docs/conteudo.md)). Ainda **não há IA** (Etapa 6)
+> e ainda **não existe APK** (Etapa 9). Veja o [CHANGELOG](CHANGELOG.md) e o
 > [relatório da Etapa 0](docs/etapa-0-relatorio.md).
 
 ---

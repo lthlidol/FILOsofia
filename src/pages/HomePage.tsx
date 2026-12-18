@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link } from '../components/Link'
 import { PageHeader } from '../components/PageHeader'
-import { PlannedNotice } from '../components/PlannedNotice'
+import { getExercise } from '../data/exercises/catalog'
+import { getLessonMeta } from '../data/library/catalog'
+import { useStudySummary } from '../features/progress/useStudySummary'
+import { formatTime } from '../utils/date'
 import { getDailyQuestion, type DailyQuestion } from '../data/dailyQuestion'
 
 const SHORTCUTS = [
@@ -42,6 +45,47 @@ function DailyQuestionCard() {
   )
 }
 
+/** "Continuar de onde parou": última aula aberta e último rascunho de exercício. */
+function ContinueCard() {
+  const { state } = useStudySummary(1)
+  // Se o armazenamento local falhar, o Início continua funcionando sem este cartão.
+  if (state.kind !== 'ready') return null
+  const { lastLesson, lastDraft, lessons } = state.data
+  const lessonMeta = lastLesson ? getLessonMeta(lastLesson.lessonId) : undefined
+  const exercise = lastDraft ? getExercise(lastDraft.exerciseId) : undefined
+
+  return (
+    <section className="card" aria-labelledby="continuar">
+      <h2 id="continuar" className="card-title">Continuar de onde parou</h2>
+      {!lessonMeta && !exercise ? (
+        <p className="muted">
+          Você ainda não abriu nenhuma aula. Que tal começar pela <Link to="/biblioteca">Biblioteca</Link>?
+        </p>
+      ) : (
+        <ul className="bullet-list">
+          {lessonMeta && lastLesson ? (
+            <li>
+              Última aula: <Link to={`/biblioteca/${lessonMeta.id}`}>{lessonMeta.title}</Link>{' '}
+              <span className="muted">— {lastLesson.completedAt ? 'concluída' : 'em andamento'}, acessada em {formatTime(lastLesson.lastOpenedAt)}</span>
+            </li>
+          ) : null}
+          {exercise && lastDraft ? (
+            <li>
+              Rascunho: <Link to={`/exercicios/${exercise.id}`}>{exercise.title}</Link>{' '}
+              <span className="muted">— editado em {formatTime(lastDraft.updatedAt)}</span>
+            </li>
+          ) : null}
+        </ul>
+      )}
+      {lessons.length > 0 ? (
+        <p className="muted">
+          <Link to="/progresso">Ver seu progresso</Link>
+        </p>
+      ) : null}
+    </section>
+  )
+}
+
 export function HomePage() {
   return (
     <>
@@ -65,12 +109,7 @@ export function HomePage() {
         </ul>
       </nav>
 
-      <PlannedNotice stage="Etapa 5">
-        <p>
-          "Continuar de onde parou", a última aula acessada e o progresso aparecem aqui
-          quando o registro de progresso e histórico estiver pronto.
-        </p>
-      </PlannedNotice>
+      <ContinueCard />
     </>
   )
 }

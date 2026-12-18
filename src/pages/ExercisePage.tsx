@@ -10,7 +10,9 @@ import { getExercise } from '../data/exercises/catalog'
 import { KIND_LABEL, SELF_CHECK } from '../data/exercises/criteria'
 import { getLessonMeta } from '../data/library/catalog'
 import { LEVEL_LABEL } from '../data/taxonomy'
-import { useExerciseAnswer, type SaveState } from '../features/exercises/useExerciseAnswer'
+import { useExerciseAnswer } from '../features/exercises/useExerciseAnswer'
+import { SaveIndicator } from '../components/SaveIndicator'
+import { formatTime } from '../utils/date'
 import type { Exercise } from '../types/content'
 import { countWords, emptyPrompts, structuralFeedback } from '../utils/feedback'
 
@@ -20,32 +22,6 @@ function BackLink() {
       <Link to="/exercicios">← Exercícios</Link>
     </p>
   )
-}
-
-function formatTime(iso: string): string {
-  const d = new Date(iso)
-  return d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
-}
-
-function SaveIndicator({ state, onRetry }: { state: SaveState; onRetry: () => void }) {
-  if (state.kind === 'error') {
-    return (
-      <StatusMessage
-        kind="error"
-        title="Sua resposta não foi salva"
-        actions={<Button onClick={onRetry}>Tentar salvar de novo</Button>}
-      >
-        <p>{state.message} O texto continua na tela; se o problema persistir, copie-o antes de sair.</p>
-      </StatusMessage>
-    )
-  }
-  const text = {
-    idle: 'Sua resposta é salva automaticamente neste aparelho.',
-    pending: 'Alterações ainda não salvas…',
-    saving: 'Salvando…',
-    saved: state.kind === 'saved' ? `Salvo neste aparelho em ${formatTime(state.at)}.` : '',
-  }[state.kind]
-  return <p className="save-indicator muted" role="status">{text}</p>
 }
 
 export function ExercisePage({ id }: { id: string }) {

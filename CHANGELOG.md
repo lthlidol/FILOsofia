@@ -3,6 +3,33 @@
 Todas as mudanças relevantes do projeto. Formato baseado em
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.5.0] — 2026-12-18
+
+### Adicionado
+- Etapa 5: banco local na versão 2, com migração que mantém as respostas da 0.4.0.
+- Caderno:
+  - criar, editar, buscar e apagar anotações (apagar pede confirmação);
+  - salvamento automático;
+  - ligação opcional a uma aula e a um conceito;
+  - botões "Anotar sobre esta aula" e "Anotar sobre este conceito".
+- Progresso:
+  - o app registra cada abertura de aula;
+  - botão "Marcar como concluída" nas aulas;
+  - página Progresso com resumo em números simples, situação de cada aula e
+    histórico recente. Não há pontuação.
+- Início: cartão "Continuar de onde parou", com a última aula e o último
+  rascunho de exercício.
+- Configurações:
+  - exportar backup em JSON;
+  - restaurar backup, com validação, resumo e confirmação;
+  - apagar todos os dados;
+  - informação de armazenamento e pedido de armazenamento persistente.
+- Testes do banco, da migração, do backup e dos fluxos de tela. Total: 175 testes.
+
+### Alterado
+- O indicador de salvamento virou um componente reutilizado por exercícios e
+  anotações.
+
 ## [0.4.0] — 2026-12-17
 
 ### Adicionado

@@ -13,6 +13,7 @@ function isValidPath(p: string): boolean {
   if (lesson) return LESSONS.some((l) => l.id === lesson[1])
   const ex = p.match(/^\/exercicios\/([\w-]+)$/)
   if (ex) return EXERCISES.some((e) => e.id === ex[1])
+  if (/^\/caderno\/[\w-]+$/.test(p)) return true
   const entry = p.match(/^\/dicionario\/([\w-]+)$/)
   return entry ? DICTIONARY.some((e) => e.id === entry[1]) : false
 }

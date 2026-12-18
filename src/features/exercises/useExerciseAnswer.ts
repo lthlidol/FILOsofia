@@ -1,13 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { deleteAnswer, getAnswer, saveDraft, submitAnswer } from '../../database/answers'
 import type { ExerciseAnswer } from '../../database/db'
+import type { SaveState } from '../../components/SaveIndicator'
 
-export type SaveState =
-  | { kind: 'idle' }
-  | { kind: 'pending' }
-  | { kind: 'saving' }
-  | { kind: 'saved'; at: string }
-  | { kind: 'error'; message: string }
+export type { SaveState }
+
 
 const AUTOSAVE_MS = 800
 

@@ -20,6 +20,7 @@ const PATHS = [
   '/dicionario/hedonismo',
   '/exercicios/prazer-e-responsabilidade',
   '/exercicios/nao-existe',
+  '/caderno/nao-existe',
 ]
 
 describe('acessibilidade (axe-core)', () => {

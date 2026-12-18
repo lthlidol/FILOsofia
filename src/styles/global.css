@@ -868,6 +868,106 @@ details summary {
   border-top: 1px solid var(--divider);
 }
 
+/* ---------- Caderno, progresso e dados (Etapa 5) ---------- */
+
+.note-list {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.note-list .card {
+  margin-bottom: 0;
+}
+
+.note-form {
+  margin-top: 1rem;
+}
+
+select.field-input {
+  appearance: auto;
+}
+
+input[type='file'].field-input {
+  padding: 0.5rem;
+}
+
+.lesson-actions {
+  margin-top: 2rem;
+}
+
+.lesson-actions .form-actions,
+.card .form-actions {
+  margin: 0.75rem 0;
+}
+
+.card .danger-zone {
+  margin-top: 1.5rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+}
+
+.stats > div {
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius);
+}
+
+.stats dt {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.stats dd {
+  margin: 0.25rem 0 0;
+  font-size: 1.35rem;
+  font-family: var(--font-title);
+}
+
+.progress-list li,
+.history-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: baseline;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.progress-list a,
+.history-list a,
+.card .bullet-list a,
+.card p a {
+  display: inline-block;
+  padding: 0.3rem 0;
+}
+
+.progress-status {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.progress-status.is-done {
+  color: var(--success);
+}
+
+.progress-list,
+.history-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.history-list time {
+  font-size: 0.875rem;
+  min-width: 6.5rem;
+}
+
 /* Respeita a preferência do sistema por menos movimento. */
 @media (prefers-reduced-motion: reduce) {
   * {

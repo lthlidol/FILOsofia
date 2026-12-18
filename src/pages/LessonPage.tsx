@@ -13,6 +13,9 @@ import { loadLesson } from '../data/library/loadLesson'
 import { getPhilosopher } from '../data/philosophers'
 import { LEVEL_LABEL, areaLabel, periodLabel } from '../data/taxonomy'
 import type { LessonBody } from '../types/content'
+import { useCreateNote } from '../features/notebook/useCreateNote'
+import { useLessonProgress } from '../features/progress/useLessonProgress'
+import { formatDate } from '../utils/date'
 
 type LoadState = { kind: 'loading' } | { kind: 'ready'; body: LessonBody } | { kind: 'error'; message: string }
 
@@ -28,6 +31,7 @@ export function LessonPage({ id }: { id: string }) {
   const meta = getLessonMeta(id)
   const [state, setState] = useState<LoadState>({ kind: 'loading' })
   const [attempt, setAttempt] = useState(0)
+  const progress = useLessonProgress(id, Boolean(meta))
 
   useEffect(() => {
     if (!meta) return
@@ -80,7 +84,12 @@ export function LessonPage({ id }: { id: string }) {
           <p>{state.message}</p>
         </StatusMessage>
       ) : null}
-      {state.kind === 'ready' ? <LessonContent id={id} body={state.body} /> : null}
+      {state.kind === 'ready' ? (
+        <>
+          <LessonContent id={id} body={state.body} />
+          <LessonActions id={id} progress={progress} />
+        </>
+      ) : null}
     </article>
   )
 }
@@ -194,5 +203,37 @@ function LessonContent({ id, body }: { id: string; body: LessonBody }) {
         <ReferenceList references={body.references} />
       </section>
     </>
+  )
+}
+
+function LessonActions({ id, progress }: { id: string; progress: ReturnType<typeof useLessonProgress> }) {
+  const creator = useCreateNote()
+  const completedAt = progress.progress?.completedAt
+  return (
+    <section aria-labelledby="seu-estudo" className="card lesson-actions">
+      <h2 id="seu-estudo">Seu estudo</h2>
+      <p className="muted" role="status">
+        {completedAt ? `Você marcou esta aula como concluída em ${formatDate(completedAt)}.` : 'Aula ainda não marcada como concluída.'}
+      </p>
+      <div className="form-actions">
+        <Button
+          variant={completedAt ? 'secondary' : 'primary'}
+          onClick={() => void progress.toggleCompleted()}
+          busy={progress.busy}
+          aria-pressed={Boolean(completedAt)}
+        >
+          {completedAt ? 'Desmarcar conclusão' : 'Marcar como concluída'}
+        </Button>
+        <Button variant="secondary" onClick={() => void creator.create({ lessonId: id })} busy={creator.busy}>
+          Anotar sobre esta aula
+        </Button>
+      </div>
+      {progress.error ? (
+        <StatusMessage kind="error" title="O progresso não foi salvo"><p>{progress.error} A aula continua disponível.</p></StatusMessage>
+      ) : null}
+      {creator.error ? (
+        <StatusMessage kind="error" title="Não foi possível criar a anotação"><p>{creator.error}</p></StatusMessage>
+      ) : null}
+    </section>
   )
 }
