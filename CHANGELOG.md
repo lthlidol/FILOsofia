@@ -3,6 +3,55 @@
 Todas as mudanças relevantes do projeto. Formato baseado em
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.5.0] — 2026-12-18
+
+### Adicionado
+- Etapa 5: banco local na versão 2, com migração que mantém as respostas da 0.4.0.
+- Caderno:
+  - criar, editar, buscar e apagar anotações (apagar pede confirmação);
+  - salvamento automático;
+  - ligação opcional a uma aula e a um conceito;
+  - botões "Anotar sobre esta aula" e "Anotar sobre este conceito".
+- Progresso:
+  - o app registra cada abertura de aula;
+  - botão "Marcar como concluída" nas aulas;
+  - página Progresso com resumo em números simples, situação de cada aula e
+    histórico recente. Não há pontuação.
+- Início: cartão "Continuar de onde parou", com a última aula e o último
+  rascunho de exercício.
+- Configurações:
+  - exportar backup em JSON;
+  - restaurar backup, com validação, resumo e confirmação;
+  - apagar todos os dados;
+  - informação de armazenamento e pedido de armazenamento persistente.
+- Testes do banco, da migração, do backup e dos fluxos de tela. Total: 175 testes.
+
+### Alterado
+- O indicador de salvamento virou um componente reutilizado por exercícios e
+  anotações.
+
+## [0.4.0] — 2026-12-17
+
+### Adicionado
+- Etapa 4: seis exercícios reflexivos, um para cada foco da especificação. O
+  primeiro é o exemplo da especificação sobre hedonismo, niilismo e responsabilidade.
+- Cada exercício pede tese, justificativa, objeção e resposta à objeção, além de
+  perguntas próprias do tema.
+- Respostas salvas automaticamente no aparelho (IndexedDB, biblioteca `idb`),
+  com indicação de "salvo", "salvando" e erro com botão para tentar de novo.
+- Ao concluir:
+  - retorno estrutural, que verifica só a forma e diz claramente que não avalia
+    as ideias;
+  - autoavaliação com os critérios da seção 4.1, que também fica salva;
+  - perspectivas para comparar e armadilhas conceituais;
+  - histórico de até 10 versões concluídas.
+- Apagar a resposta pede confirmação.
+- A lista de exercícios mostra o andamento (não iniciado, em andamento,
+  concluído), e as aulas mostram seus exercícios.
+- `docs/dados-locais.md` e seção de exercícios em `docs/conteudo.md`.
+- Testes do banco local, do retorno, do conteúdo dos exercícios e do fluxo
+  completo, incluindo a falha de armazenamento. Total: 141 testes.
+
 ## [0.3.0] — 2026-12-17
 
 ### Adicionado

@@ -719,16 +719,253 @@ h3 {
   border-left: 3px solid var(--accent);
 }
 
+.daily-question {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  line-height: 1.45;
+}
+
+/* ---------- Exercícios ---------- */
+
+.card-kicker {
+  margin: 0 0 0.2rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.progress-concluida {
+  color: var(--success);
+}
+
+.progress-rascunho {
+  color: var(--text);
+}
+
+.scenario {
+  border-left: 3px solid var(--accent);
+}
+
+.scenario h2.notice-tag,
 .daily h2.notice-tag {
   font-family: var(--font-ui);
   font-size: 0.75rem;
   font-weight: 400;
 }
 
-.daily-question {
+.exercise > section,
+.exercise-form {
+  margin-top: 2rem;
+}
+
+.exercise .field-label {
+  line-height: 1.4;
+}
+
+.save-indicator {
+  font-size: 0.9rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.feedback {
+  padding-top: 1rem;
+  border-top: 1px solid var(--divider);
+}
+
+.feedback:focus {
+  outline: none;
+}
+
+.feedback h3 {
+  margin-top: 1.75rem;
+}
+
+.feedback h4 {
   font-family: var(--font-title);
-  font-size: 1.15rem;
-  line-height: 1.45;
+  font-size: 1rem;
+  margin: 0 0 0.3rem;
+}
+
+.feedback-list {
+  margin-bottom: 1rem;
+}
+
+.fb {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.fb-icon {
+  flex: none;
+  width: 1.4rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.fb-desenvolvido .fb-icon {
+  color: var(--success);
+}
+
+.fb-curto .fb-icon,
+.fb-vazio .fb-icon {
+  color: var(--accent);
+}
+
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.5rem 0;
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.15rem;
+  accent-color: var(--accent);
+}
+
+details summary {
+  cursor: pointer;
+  min-height: 32px;
+  padding: 0.2rem 0;
+}
+
+.revision dt {
+  margin-top: 0.75rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.revision dd {
+  margin: 0.2rem 0 0;
+  white-space: pre-wrap;
+}
+
+.danger-zone {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--divider);
+}
+
+/* ---------- Caderno, progresso e dados (Etapa 5) ---------- */
+
+.note-list {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.note-list .card {
+  margin-bottom: 0;
+}
+
+.note-form {
+  margin-top: 1rem;
+}
+
+select.field-input {
+  appearance: auto;
+}
+
+input[type='file'].field-input {
+  padding: 0.5rem;
+}
+
+.lesson-actions {
+  margin-top: 2rem;
+}
+
+.lesson-actions .form-actions,
+.card .form-actions {
+  margin: 0.75rem 0;
+}
+
+.card .danger-zone {
+  margin-top: 1.5rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+}
+
+.stats > div {
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius);
+}
+
+.stats dt {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.stats dd {
+  margin: 0.25rem 0 0;
+  font-size: 1.35rem;
+  font-family: var(--font-title);
+}
+
+.progress-list li,
+.history-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: baseline;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.progress-list a,
+.history-list a,
+.card .bullet-list a,
+.card p a {
+  display: inline-block;
+  padding: 0.3rem 0;
+}
+
+.progress-status {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.progress-status.is-done {
+  color: var(--success);
+}
+
+.progress-list,
+.history-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.history-list time {
+  font-size: 0.875rem;
+  min-width: 6.5rem;
 }
 
 /* Respeita a preferência do sistema por menos movimento. */

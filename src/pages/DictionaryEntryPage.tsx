@@ -1,4 +1,7 @@
+import { Button } from '../components/Button'
 import { Link } from '../components/Link'
+import { StatusMessage } from '../components/StatusMessage'
+import { useCreateNote } from '../features/notebook/useCreateNote'
 import { PageHeader } from '../components/PageHeader'
 import { ReviewNotice } from '../components/ReviewNotice'
 import { getEntry } from '../data/dictionary'
@@ -10,6 +13,20 @@ function BackLink() {
     <p className="back-link">
       <Link to="/dicionario">← Dicionário</Link>
     </p>
+  )
+}
+
+function NoteButton({ conceptId }: { conceptId: string }) {
+  const creator = useCreateNote()
+  return (
+    <div className="form-actions">
+      <Button variant="secondary" onClick={() => void creator.create({ conceptId })} busy={creator.busy}>
+        Anotar sobre este conceito
+      </Button>
+      {creator.error ? (
+        <StatusMessage kind="error" title="Não foi possível criar a anotação"><p>{creator.error}</p></StatusMessage>
+      ) : null}
+    </div>
   )
 }
 
@@ -69,6 +86,8 @@ export function DictionaryEntryPage({ id }: { id: string }) {
           <li key={lid}><Link to={`/biblioteca/${lid}`}>{getLessonMeta(lid)?.title ?? lid}</Link></li>
         ))}
       </ul>
+
+      <NoteButton conceptId={entry.id} />
     </article>
   )
 }
