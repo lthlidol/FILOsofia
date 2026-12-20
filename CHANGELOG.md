@@ -3,6 +3,22 @@
 Todas as mudanças relevantes do projeto. Formato baseado em
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.6.1] — 2026-12-20
+
+### Adicionado
+- Modelo escolhido para o notebook: **`llama3.2:3b`** (2,0 GB, Llama 3.2
+  Community License).
+- Foram comparados 5 modelos com o teste pedagógico. Os outros 4 inventaram
+  citações ou fatos históricos, ou confundiram hedonismo com niilismo.
+- O comparativo está em `docs/ia-local.md` e as respostas completas em
+  `docs/testes-ia/2026-12-20/`.
+- A velocidade foi medida com o Ollama restrito à versão para processadores
+  Sandy Bridge e a 2 núcleos, para se aproximar do notebook.
+
+### Alterado
+- O app pede ao Ollama para manter o modelo carregado por 30 minutos
+  (`keep_alive`) e limita a memória da conversa a 4096 tokens (`num_ctx`).
+
 ## [0.6.0] — 2026-12-20
 
 ### Adicionado

@@ -84,7 +84,7 @@ describe('cliente do Ollama', () => {
     const full = await streamChat({ baseUrl: base, model: 'm:1', messages: [{ role: 'user', content: 'oi' }], onToken: (p) => pieces.push(p) })
     expect(full).toBe('Olá, estudante!')
     expect(pieces).toEqual(['Olá, ', 'estudante', '!'])
-    expect(calls.at(-1)?.body).toMatchObject({ model: 'm:1', stream: true, messages: [{ role: 'user', content: 'oi' }] })
+    expect(calls.at(-1)?.body).toMatchObject({ model: 'm:1', stream: true, keep_alive: '30m', options: { num_ctx: 4096 }, messages: [{ role: 'user', content: 'oi' }] })
   })
 
   it('modelo não instalado vira "model-missing"', async () => {

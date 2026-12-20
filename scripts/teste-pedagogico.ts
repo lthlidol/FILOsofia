@@ -88,6 +88,8 @@ async function ask(base: string, model: string, c: Case): Promise<{ text: string
     body: JSON.stringify({
       model,
       stream: false,
+      keep_alive: '30m',
+      options: { num_ctx: 4096 },
       messages: [
         { role: 'system', content: systemPrompt(c.mode, c.depth) },
         { role: 'user', content: c.question },

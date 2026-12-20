@@ -29,6 +29,16 @@ export class AiError extends Error {
 }
 
 const CHECK_TIMEOUT_MS = 6000
+
+/**
+ * Opções pensadas para computadores modestos:
+ * - keep_alive: mantém o modelo na memória por 30 min (o padrão do Ollama são
+ *   5 min; recarregar o modelo do disco pode levar um minuto);
+ * - num_ctx: limita a "memória da conversa" a 4096 tokens, o suficiente para
+ *   as 10 mensagens enviadas, com uso de RAM previsível.
+ */
+export const KEEP_ALIVE = '30m'
+export const NUM_CTX = 4096
 /** Tempo máximo sem receber nada do modelo. Em computadores lentos, carregar o modelo demora. */
 export const STALL_TIMEOUT_MS = 180_000
 
@@ -150,7 +160,7 @@ export async function streamChat({ baseUrl, model, messages, signal, onToken, st
     const res = await request(`${baseUrl}/api/chat`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model, messages, stream: true }),
+      body: JSON.stringify({ model, messages, stream: true, keep_alive: KEEP_ALIVE, options: { num_ctx: NUM_CTX } }),
       signal: ctrl.signal,
     }).catch(fail)
     if (!res.ok) throw await errorFrom(res)
