@@ -142,9 +142,33 @@ não serve para o projeto, mesmo que seja rápido.
 
 | Item | Situação |
 |---|---|
-| Cliente da API (conexão, modelos, streaming, erros, Parar, tempo limite) | testado com um Ollama **simulado** nos testes automáticos, no formato da API oficial |
-| Telas (desconectado, conectado, conversa, salvar no caderno, configurações) | testado (automático + Chromium, com servidor simulado) |
+| Cliente da API (conexão, modelos, streaming, erros, Parar, tempo limite) | testado automaticamente com um Ollama simulado, no formato da API oficial, **e** com um Ollama real (veja abaixo) |
+| Telas (desconectado, conectado, conversa, salvar no caderno, configurações) | testado automaticamente e no Chromium |
 | Segurança (endereço da internet recusado, HTML do modelo não executado) | testado |
-| Script do teste pedagógico | testado só o funcionamento, com servidor simulado |
-| **Conversa com um modelo real do Ollama** | **ainda não testada**: depende do seu hardware e da escolha do modelo |
-| **Qualidade pedagógica das respostas** | **ainda não avaliada** |
+| Script do teste pedagógico | testado com um Ollama real |
+| **Modelo para o projeto** | **não escolhido**: depende do hardware do seu notebook |
+| **Qualidade pedagógica com o modelo escolhido** | **ainda não avaliada** |
+
+### Teste de integração com um Ollama real (20/12/2026)
+
+Feito em um servidor Linux na nuvem, só com processador (4 núcleos, sem placa
+de vídeo). **Não** foi feito no seu notebook nem no celular.
+
+- Ollama **0.40.25**, instalado pelo pacote oficial para Linux.
+- Modelo usado **apenas para testar a integração**: `qwen2.5:0.5b`
+  (494 milhões de parâmetros, Q4_K_M, cerca de 398 MB). **Não é uma
+  recomendação.**
+- O app, aberto pelo `npm run preview` (`http://localhost:4173`), conectou ao
+  Ollama **sem nenhuma configuração extra**: a origem `localhost` já é aceita
+  pelo Ollama.
+- A resposta chegou aos poucos, como esperado. O primeiro texto apareceu em
+  cerca de 3 s e a resposta completa em cerca de 5 s.
+- "Parar resposta" funcionou, e a conversa continuou depois.
+- **Teste pedagógico: reprovado.** Esse modelo minúsculo:
+  - afirmou que "niilismo necessariamente produz comportamentos negativos";
+  - associou buscar prazer a ser niilista;
+  - **inventou uma citação** atribuída a Epicuro.
+
+  Isso confirma duas coisas: o teste pedagógico pega exatamente os erros que a
+  especificação proíbe, e o projeto precisa de um modelo maior, a ser escolhido
+  conforme o hardware.
