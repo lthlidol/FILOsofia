@@ -23,6 +23,10 @@ Todas as mudanças relevantes do projeto. Formato baseado em
 - `docs/ia-local.md`.
 - Testes do cliente, dos modos, da segurança e das telas, com um Ollama
   simulado. Total: 218 testes.
+- Teste de integração com um Ollama real (0.40.25) em servidor na nuvem:
+  conexão, streaming e "Parar" funcionaram. O modelo minúsculo usado só para
+  esse teste foi reprovado no teste pedagógico, e o resultado está registrado
+  em `docs/ia-local.md`.
 
 ### Pendente
 - Escolher o modelo, que depende do hardware do notebook, e rodar o teste
