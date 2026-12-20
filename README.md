@@ -38,6 +38,9 @@ Precisa só do **Python 3**, que já vem no Linux Mint. O app fica acessível
 Para gerar o pacote a partir do código: `npm run empacotar`. O arquivo sai em
 `release/`.
 
+Para publicar uma nova versão em Releases, vá em **Actions → Release → Run
+workflow**. A versão publicada é a que está no `package.json`.
+
 ## Modelo de IA
 
 | | |

@@ -9,7 +9,8 @@ Todas as mudanças relevantes do projeto. Formato baseado em
 - Pacote para usar o app **sem Node.js**: `npm run empacotar` gera
   `release/filosofia-vX.Y.Z.zip`. O pacote contém o app pronto e o script
   `abrir-filosofia.sh`, que serve o app só em `127.0.0.1:8765` usando o Python 3.
-- Primeira versão publicada na página Releases do GitHub: v0.6.1.
+- Automação "Release" (GitHub Actions): ao clicar em *Run workflow*, ela testa,
+  gera o `.zip` e publica a versão na página Releases.
 
 ## [0.6.1] — 2026-12-20
 
