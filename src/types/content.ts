@@ -96,3 +96,42 @@ export interface DictionaryEntry {
   philosophers: string[]
   lessons: string[]
 }
+
+/** Foco do exercício (seção 3.1-C da especificação). */
+export type ExerciseKind =
+  | 'dilema-moral'
+  | 'analise-comportamento'
+  | 'confronto-correntes'
+  | 'construcao-argumentativa'
+  | 'interpretacao-cotidiana'
+  | 'premissas-consequencias'
+
+export interface ExercisePrompt {
+  id: string
+  label: string
+  hint: string
+  /** Número mínimo de palavras para o retorno estrutural considerar a parte desenvolvida. */
+  minWords: number
+}
+
+export interface Perspective {
+  title: string
+  text: string
+}
+
+export interface Exercise {
+  id: string
+  title: string
+  kind: ExerciseKind
+  level: Level
+  lessons: string[]
+  concepts: string[]
+  /** Situação apresentada ao estudante. Sempre fictícia e identificada como tal. */
+  scenario: string[]
+  prompts: ExercisePrompt[]
+  /** Mostradas só depois que o estudante conclui a resposta. */
+  perspectives: Perspective[]
+  /** Confusões conceituais a evitar neste tema. */
+  pitfalls: string[]
+  review: ReviewInfo
+}

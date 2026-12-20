@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import App from '../src/App'
 import { DICTIONARY } from '../src/data/dictionary'
+import { EXERCISES } from '../src/data/exercises/catalog'
 import { LESSONS } from '../src/data/library/catalog'
 import { ROUTES } from '../src/routes'
 
@@ -10,6 +11,9 @@ function isValidPath(p: string): boolean {
   if (ROUTES.some((r) => r.path === p) || p === '/mais') return true
   const lesson = p.match(/^\/biblioteca\/([\w-]+)$/)
   if (lesson) return LESSONS.some((l) => l.id === lesson[1])
+  const ex = p.match(/^\/exercicios\/([\w-]+)$/)
+  if (ex) return EXERCISES.some((e) => e.id === ex[1])
+  if (/^\/caderno\/[\w-]+$/.test(p)) return true
   const entry = p.match(/^\/dicionario\/([\w-]+)$/)
   return entry ? DICTIONARY.some((e) => e.id === entry[1]) : false
 }
@@ -59,11 +63,12 @@ describe('App', () => {
   })
 
   it('todo link interno aponta para uma rota existente', async () => {
-    const pages = [...ROUTES.map((r) => r.path), '/mais', ...LESSONS.map((l) => `/biblioteca/${l.id}`), ...DICTIONARY.map((e) => `/dicionario/${e.id}`)]
+    const pages = [...ROUTES.map((r) => r.path), '/mais', ...LESSONS.map((l) => `/biblioteca/${l.id}`), ...DICTIONARY.map((e) => `/dicionario/${e.id}`), ...EXERCISES.map((e) => `/exercicios/${e.id}`)]
     for (const path of pages) {
       const { unmount } = render(<App />)
       goTo(path)
       if (path.startsWith('/biblioteca/')) await screen.findByRole('heading', { name: 'Referências' })
+      if (path.startsWith('/exercicios/')) await screen.findByRole('heading', { name: 'Sua resposta' })
       for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href^="#/"]')) {
         expect(isValidPath(a.getAttribute('href')!.slice(1)), `${path} → ${a.getAttribute('href')}`).toBe(true)
       }
@@ -71,9 +76,10 @@ describe('App', () => {
     }
   })
 
-  it('o Professor de IA não finge estar conectado', () => {
+  it('o Professor de IA não finge estar conectado', async () => {
     render(<App />)
     goTo('/professor')
-    expect(screen.getByText(/Desconectado/)).toBeInTheDocument()
+    expect(screen.getByText('Verificando a conexão com o Ollama…')).toBeInTheDocument()
+    expect(await screen.findByText(/^Desconectado/)).toBeInTheDocument()
   })
 })

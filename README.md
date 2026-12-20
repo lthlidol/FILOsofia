@@ -6,14 +6,17 @@ progresso e um professor de IA **opcional**, executado localmente com o Ollama.
 
 Sem publicidade, sem assinatura, sem APIs pagas. Os dados ficam no aparelho.
 
-> **Estado atual: Etapa 3 — biblioteca.** Já funcionam a biblioteca (6 aulas,
-> com busca e filtros), o dicionário (18 termos, com busca) e a questão do dia.
-> O conteúdo é um **rascunho escrito com IA, aguardando revisão humana**
-> (veja [docs/conteudo.md](docs/conteudo.md)). Ainda
-> **não há exercícios, anotações, progresso nem IA**. Cada tela diz
-> claramente em que etapa a funcionalidade será feita. Ainda **não existe APK**
-> (Etapa 9). Veja o [CHANGELOG](CHANGELOG.md) e o
-> [relatório da Etapa 0](docs/etapa-0-relatorio.md).
+> **Estado atual: Etapa 6 — IA local (em andamento).** Já funcionam a
+> biblioteca (6 aulas, com busca e filtros), o dicionário (18 termos), a questão
+> do dia, 6 exercícios reflexivos, o caderno, o progresso, o backup e a tela do
+> professor de IA, que conversa com o Ollama do seu computador
+> ([docs/ia-local.md](docs/ia-local.md)). **O modelo de IA ainda não foi
+> escolhido**: isso depende do hardware do notebook. Sem o Ollama, a tela mostra
+> "Desconectado" e nunca inventa respostas. Os dados ficam só no aparelho
+> ([docs/dados-locais.md](docs/dados-locais.md)). O conteúdo é um **rascunho
+> escrito com IA, aguardando revisão humana**
+> ([docs/conteudo.md](docs/conteudo.md)). Ainda **não existe APK** (Etapa 9).
+> Veja o [CHANGELOG](CHANGELOG.md).
 
 ---
 
@@ -86,11 +89,14 @@ Os dois comandos devem mostrar um número de versão.
 - **Vitest + Testing Library** (apenas para desenvolvimento): testes automáticos.
 - **Fontes Playfair Display e Inter guardadas no próprio app** (`@fontsource`,
   licença OFL). São cerca de 71 kB e não precisam de internet.
+- **idb** (~1 kB): acesso simples ao IndexedDB, o banco de dados do navegador.
+  Veja [docs/dados-locais.md](docs/dados-locais.md).
+- **fake-indexeddb** (apenas para desenvolvimento): banco simulado nos testes.
 - **axe-core** (apenas para desenvolvimento): testes automáticos de acessibilidade.
 
 Detalhes de cores, fontes, componentes e acessibilidade em [docs/design.md](docs/design.md).
 
-Previstas para etapas futuras: Dexie/IndexedDB (dados locais), Capacitor (APK),
+Previstas para etapas futuras: Capacitor (APK),
 service worker (offline) e Ollama (IA local, instalado à parte).
 
 ## Estrutura de pastas
@@ -98,7 +104,9 @@ service worker (offline) e Ollama (IA local, instalado à parte).
 ```text
 src/
 ├── components/   peças reutilizáveis (layout, botões, avisos, referências…)
-├── data/         conteúdo: aulas, dicionário, filósofos (veja docs/conteudo.md)
+├── data/         conteúdo: aulas, dicionário, filósofos, exercícios (docs/conteudo.md)
+├── database/     banco de dados local, IndexedDB (docs/dados-locais.md)
+├── features/     lógica de telas mais complexas (ex.: salvamento das respostas)
 ├── pages/        uma página por tela
 ├── types/        formato dos dados de conteúdo
 ├── utils/        funções auxiliares (busca sem acentos)
@@ -113,5 +121,6 @@ docs/             relatórios e decisões técnicas
 
 ## Privacidade
 
-Nenhum dado é enviado para a internet. Quando o professor de IA existir, as
+Nenhum dado é enviado para a internet. Suas respostas ficam só no aparelho
+(veja [docs/dados-locais.md](docs/dados-locais.md)). Quando o professor de IA existir, as
 perguntas irão apenas para o computador que você configurar na sua rede local.

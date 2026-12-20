@@ -18,6 +18,9 @@ const PATHS = [
   '/biblioteca/existencialismo',
   '/biblioteca/nao-existe',
   '/dicionario/hedonismo',
+  '/exercicios/prazer-e-responsabilidade',
+  '/exercicios/nao-existe',
+  '/caderno/nao-existe',
 ]
 
 describe('acessibilidade (axe-core)', () => {
@@ -25,6 +28,7 @@ describe('acessibilidade (axe-core)', () => {
     const { container } = render(<App />)
     goTo(path)
     if (path === '/biblioteca/existencialismo') await screen.findByRole('heading', { name: 'Referências' })
+    if (path === '/exercicios/prazer-e-responsabilidade') await screen.findByRole('heading', { name: 'Sua resposta' })
     if (path === '/') await screen.findByText(/Para pensar com mais base/)
     const result = await axe.run(container, {
       // jsdom não calcula cores nem layout; o contraste é testado em contrast.test.ts.

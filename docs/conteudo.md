@@ -8,6 +8,8 @@
 | `src/data/library/lessons/<id>.ts` | texto completo de cada aula |
 | `src/data/dictionary.ts` | verbetes do dicionário |
 | `src/data/philosophers.ts` | filósofos citados (nome, datas, nota) |
+| `src/data/exercises/catalog.ts` | exercícios (situação, partes, perspectivas, armadilhas) |
+| `src/data/exercises/criteria.ts` | tipos de exercício e critérios de autoavaliação |
 | `src/data/taxonomy.ts` | nomes dos períodos e áreas |
 | `src/types/content.ts` | formato de cada tipo de conteúdo |
 
@@ -24,7 +26,7 @@ Segue o método pedagógico da especificação (seção 4):
 4. **Relacionar**: relações com outras ideias, conceitos-chave e filósofos.
 5. **Questionar e argumentar**: "Para refletir", com perguntas que pedem
    posição, justificativa e objeção.
-6. **Revisar**: virá com os exercícios (Etapa 4) e com o professor de IA (Etapa 6).
+6. **Revisar**: retorno dos exercícios (estrutura, autoavaliação e perspectivas). A análise de conteúdo virá com o professor de IA (Etapa 6).
 
 O aprofundamento fica entre a introdução e o contexto. Citações curtas aparecem
 separadas do texto, sempre com autor e obra. As referências ficam no fim.
@@ -68,6 +70,33 @@ O app mostra isso em cada aula e em cada verbete.
 - toda referência tem a sua situação marcada e toda citação tem fonte;
 - as aulas de hedonismo e de niilismo afirmam explicitamente que um não implica o
   outro, conforme o cuidado conceitual exigido pela especificação.
+
+## Exercícios
+
+Cada exercício tem:
+- uma situação fictícia;
+- partes a responder: sempre tese, objeção e resposta à objeção, além de
+  perguntas próprias do tema;
+- perspectivas para comparar, mostradas só depois que a resposta é concluída,
+  para não entregar uma resposta pronta;
+- armadilhas conceituais do tema.
+
+O **retorno automático** só verifica a estrutura: partes preenchidas, tamanho
+mínimo sugerido e menção aos conceitos. Ele **não avalia a qualidade das
+ideias** nem a posição defendida, e a tela diz isso claramente.
+A autoavaliação usa os critérios da seção 4.1 da especificação.
+
+Os 6 exercícios estão em rascunho (IA, 17/12/2026) e cobrem os 6 focos da
+especificação:
+
+| Exercício | Foco |
+|---|---|
+| Prazer imediato e responsabilidade | análise de comportamento (exemplo da especificação) |
+| O que depende de mim? | confronto entre correntes (estoicismo × Camus) |
+| A verba da saúde | dilema moral (utilitarismo) |
+| Premissas escondidas | construção argumentativa (Sócrates) |
+| "Eu sou assim mesmo" | interpretação de situação cotidiana (má-fé) |
+| "Se não há valores objetivos…" | premissas e consequências (niilismo × relativismo) |
 
 ## Como acrescentar uma aula
 
