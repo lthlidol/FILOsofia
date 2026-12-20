@@ -38,8 +38,14 @@ Precisa só do **Python 3**, que já vem no Linux Mint. O app fica acessível
 Para gerar o pacote a partir do código: `npm run empacotar`. O arquivo sai em
 `release/`.
 
-Para publicar uma nova versão em Releases, vá em **Actions → Release → Run
-workflow**. A versão publicada é a que está no `package.json`.
+Como o `.zip` chega à página Releases (automação `Release`):
+
+- **Criando o release pelo GitHub** (Releases → *Draft a new release* →
+  *Publish release*): o `.zip` é testado, gerado e anexado sozinho em alguns
+  minutos. Se o release estiver sem descrição, ele recebe as instruções de uso.
+- **Pela aba Actions** (Actions → Release → *Run workflow*):
+  - com o campo *tag* vazio, cria o release `v<versão do package.json>`;
+  - com uma tag preenchida, anexa o `.zip` a esse release, que já precisa existir.
 
 ## Modelo de IA
 
