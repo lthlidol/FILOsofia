@@ -6,17 +6,30 @@ progresso e um professor de IA **opcional**, executado localmente com o Ollama.
 
 Sem publicidade, sem assinatura, sem APIs pagas. Os dados ficam no aparelho.
 
-> **Estado atual: Etapa 6 — IA local (em andamento).** Já funcionam a
-> biblioteca (6 aulas, com busca e filtros), o dicionário (18 termos), a questão
-> do dia, 6 exercícios reflexivos, o caderno, o progresso, o backup e a tela do
-> professor de IA, que conversa com o Ollama do seu computador
-> ([docs/ia-local.md](docs/ia-local.md)). **O modelo de IA ainda não foi
-> escolhido**: isso depende do hardware do notebook. Sem o Ollama, a tela mostra
-> "Desconectado" e nunca inventa respostas. Os dados ficam só no aparelho
-> ([docs/dados-locais.md](docs/dados-locais.md)). O conteúdo é um **rascunho
-> escrito com IA, aguardando revisão humana**
+> **Estado atual: Etapa 6 — IA local.** Já funcionam a biblioteca (6 aulas,
+> com busca e filtros), o dicionário (18 termos), a questão do dia,
+> 6 exercícios reflexivos, o caderno, o progresso, o backup e o **professor de
+> IA**, que conversa com o Ollama do seu computador usando o modelo
+> **`llama3.2:3b`** ([docs/ia-local.md](docs/ia-local.md)). Sem o Ollama, a tela
+> mostra "Desconectado" e nunca inventa respostas. Os dados ficam só no
+> aparelho ([docs/dados-locais.md](docs/dados-locais.md)). O conteúdo é um
+> **rascunho escrito com IA, aguardando revisão humana**
 > ([docs/conteudo.md](docs/conteudo.md)). Ainda **não existe APK** (Etapa 9).
 > Veja o [CHANGELOG](CHANGELOG.md).
+
+## Modelo de IA
+
+| | |
+|---|---|
+| Modelo | `llama3.2:3b` (digest `a80c4f17acd5`) |
+| Tamanho | 3,2 bilhões de parâmetros, Q4_K_M, 2,0 GB |
+| Licença | Llama 3.2 Community License (gratuita, com política de uso aceitável) |
+| Instalação | `ollama pull llama3.2:3b` |
+| Requisitos | cerca de 3 GB de RAM livres; processador x86-64 com AVX |
+| Limitações | lento no notebook atual (estimativa: 1 a 3 min por resposta); pequenos erros de português; pode inventar fatos |
+
+A comparação dos 5 modelos testados e os detalhes estão em
+[docs/ia-local.md](docs/ia-local.md#modelo-escolhido).
 
 ---
 
