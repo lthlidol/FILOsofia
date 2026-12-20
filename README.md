@@ -17,6 +17,27 @@ Sem publicidade, sem assinatura, sem APIs pagas. Os dados ficam no aparelho.
 > ([docs/conteudo.md](docs/conteudo.md)). Ainda **não existe APK** (Etapa 9).
 > Veja o [CHANGELOG](CHANGELOG.md).
 
+## Como obter o app (sem programar)
+
+Baixe o arquivo `filosofia-vX.Y.Z.zip` da página **Releases**:
+https://github.com/lthlidol/FILOsofia/releases
+
+1. Extraia o `.zip`.
+2. No Terminal, dentro da pasta extraída, rode o comando abaixo.
+3. O navegador abre em `http://localhost:8765`. Deixe o terminal aberto
+   enquanto usa o app e aperte `Ctrl + C` para fechar.
+
+```bash
+./abrir-filosofia.sh
+```
+
+Precisa só do **Python 3**, que já vem no Linux Mint. O app fica acessível
+**apenas neste computador** (`127.0.0.1`). Ainda não há APK para celular
+(Etapa 9). O passo a passo completo está no `LEIA-ME.txt` dentro do `.zip`.
+
+Para gerar o pacote a partir do código: `npm run empacotar`. O arquivo sai em
+`release/`.
+
 ## Modelo de IA
 
 | | |

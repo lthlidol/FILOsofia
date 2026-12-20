@@ -1,0 +1,30 @@
+FILOSOFIA — versão para usar no notebook (Linux)
+=================================================
+
+COMO ABRIR
+1. Extraia este .zip numa pasta (por exemplo, na pasta pessoal).
+2. Abra o Terminal dentro da pasta extraída e rode:
+
+     ./abrir-filosofia.sh
+
+   (ou clique com o botão direito no arquivo > "Executar como programa",
+   se o seu gerenciador de arquivos oferecer essa opção)
+3. O navegador abre em http://localhost:8765
+   Deixe o terminal aberto enquanto usa o app. Para fechar: Ctrl + C.
+
+Precisa só do Python 3, que já vem no Linux Mint. Não precisa de internet.
+
+SEUS DADOS
+- Anotações, respostas, progresso e histórico ficam guardados no navegador,
+  ligados ao endereço http://localhost:8765. Use sempre o mesmo navegador.
+- Ao trocar de versão, os dados continuam (mesmo endereço). Mesmo assim,
+  exporte um backup antes: Configurações > Exportar backup.
+
+PROFESSOR DE IA (opcional)
+- Instale o Ollama:  curl -fsSL https://ollama.com/install.sh | sh
+- Baixe o modelo:    ollama pull llama3.2:3b
+- No app: Configurações > Professor de IA > Testar conexão > escolha o
+  modelo > Salvar configuração.
+- No notebook atual, cada resposta pode levar de 1 a 3 minutos.
+
+Mais informações: https://github.com/lthlidol/FILOsofia
