@@ -1,13 +1,32 @@
 name: Release
 
-# Publica uma versão na página Releases.
-# Só roda quando você clica em "Run workflow" (aba Actions > Release).
-# A versão vem do campo "version" do package.json.
+# Coloca o app (.zip) na página Releases. Funciona de dois jeitos:
+#
+# 1. Automático: quando você publica um release pela página do GitHub
+#    (Releases > Draft a new release > Publish), o .zip é anexado a ele.
+#
+# 2. Manual: aba Actions > Release > Run workflow.
+#    - Campo "tag" vazio: cria um release novo "v<versão do package.json>".
+#    - Campo "tag" preenchido: anexa o .zip a um release que já existe.
+#
+# Em qualquer caso, o app é testado antes. O código usado é o do branch
+# main (no modo manual) ou o do commit do release (no modo automático).
 on:
+  release:
+    types: [published]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag de um release que já existe (deixe vazio para criar um novo)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   release:
@@ -23,18 +42,43 @@ jobs:
       - run: npm test
       - name: Gerar o pacote
         run: npm run empacotar
-      - name: Publicar a versão
+      - name: Publicar no release
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG_DO_EVENTO: ${{ github.event.release.tag_name }}
+          TAG_INFORMADA: ${{ inputs.tag }}
         run: |
+          set -eu
           VERSAO=$(node -p "require('./package.json').version")
-          if gh release view "v$VERSAO" >/dev/null 2>&1; then
-            echo "A versão v$VERSAO já existe. Aumente a versão no package.json antes."
+          ZIP="release/filosofia-v$VERSAO.zip"
+          sed "s/VERSAO/$VERSAO/g" .github/release-notes.md > notas.md
+          TAG="${TAG_DO_EVENTO:-$TAG_INFORMADA}"
+
+          if [ -z "$TAG" ]; then
+            # Modo manual sem tag: cria um release novo.
+            if gh release view "v$VERSAO" >/dev/null 2>&1; then
+              echo "::error::A versão v$VERSAO já existe. Aumente a versão no package.json ou informe a tag para anexar o .zip a ela."
+              exit 1
+            fi
+            gh release create "v$VERSAO" "$ZIP" \
+              --title "Filosofia v$VERSAO" \
+              --notes-file notas.md \
+              --prerelease \
+              --target "$GITHUB_SHA"
+            echo "Release v$VERSAO criado com $ZIP."
+            exit 0
+          fi
+
+          # Release que já existe: anexa (ou substitui) o .zip.
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::error::Não existe release com a tag \"$TAG\"."
             exit 1
           fi
-          sed "s/VERSAO/$VERSAO/g" .github/release-notes.md > notas.md
-          gh release create "v$VERSAO" "release/filosofia-v$VERSAO.zip" \
-            --title "Filosofia v$VERSAO" \
-            --notes-file notas.md \
-            --prerelease \
-            --target "$GITHUB_SHA"
+          gh release upload "$TAG" "$ZIP" --clobber
+
+          # Se o release foi criado sem descrição, coloca as instruções de uso.
+          DESCRICAO=$(gh release view "$TAG" --json body --jq .body)
+          if [ -z "$(printf '%s' "$DESCRICAO" | tr -d '[:space:]')" ]; then
+            gh release edit "$TAG" --notes-file notas.md
+          fi
+          echo "$ZIP anexado ao release $TAG."
