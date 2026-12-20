@@ -6,15 +6,17 @@ progresso e um professor de IA **opcional**, executado localmente com o Ollama.
 
 Sem publicidade, sem assinatura, sem APIs pagas. Os dados ficam no aparelho.
 
-> **Estado atual: Etapa 5 — dados locais.** Já funcionam a biblioteca (6 aulas,
-> com busca e filtros), o dicionário (18 termos), a questão do dia,
-> 6 exercícios reflexivos, o caderno de anotações, o progresso e histórico de
-> estudo e o backup em JSON. Tudo fica salvo só no aparelho
-> (veja [docs/dados-locais.md](docs/dados-locais.md)).
-> O conteúdo é um **rascunho escrito com IA, aguardando revisão humana**
-> (veja [docs/conteudo.md](docs/conteudo.md)). Ainda **não há IA** (Etapa 6)
-> e ainda **não existe APK** (Etapa 9). Veja o [CHANGELOG](CHANGELOG.md) e o
-> [relatório da Etapa 0](docs/etapa-0-relatorio.md).
+> **Estado atual: Etapa 6 — IA local (em andamento).** Já funcionam a
+> biblioteca (6 aulas, com busca e filtros), o dicionário (18 termos), a questão
+> do dia, 6 exercícios reflexivos, o caderno, o progresso, o backup e a tela do
+> professor de IA, que conversa com o Ollama do seu computador
+> ([docs/ia-local.md](docs/ia-local.md)). **O modelo de IA ainda não foi
+> escolhido**: isso depende do hardware do notebook. Sem o Ollama, a tela mostra
+> "Desconectado" e nunca inventa respostas. Os dados ficam só no aparelho
+> ([docs/dados-locais.md](docs/dados-locais.md)). O conteúdo é um **rascunho
+> escrito com IA, aguardando revisão humana**
+> ([docs/conteudo.md](docs/conteudo.md)). Ainda **não existe APK** (Etapa 9).
+> Veja o [CHANGELOG](CHANGELOG.md).
 
 ---
 

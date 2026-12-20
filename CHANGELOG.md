@@ -3,6 +3,31 @@
 Todas as mudanças relevantes do projeto. Formato baseado em
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.6.0] — 2026-12-20
+
+### Adicionado
+- Etapa 6, parte 1: professor de IA ligado ao Ollama local, sem bibliotecas novas.
+  - A conversa recebe a resposta aos poucos (streaming), tem botão "Parar
+    resposta" e tempo limite quando o modelo trava.
+  - 5 modos: Professor, Socrático, Debatedor, Contextualizador histórico e
+    Avaliador de argumentos. Também é possível escolher resposta curta ou
+    aprofundada.
+  - A instrução-base é a da seção 5.5 da especificação.
+  - Cada resposta é marcada "Gerado por IA" e pode ser salva no caderno.
+  - Sem servidor, a tela mostra "Desconectado", com diagnóstico e passos para
+    resolver. Nenhuma resposta é simulada.
+- Configurações: endereço do Ollama, teste de conexão, lista dos modelos
+  instalados e escolha do modelo. Endereços fora da rede local são recusados.
+- `npm run teste:ia -- MODELO`: teste pedagógico com o modelo real, que gera um
+  relatório para avaliação humana.
+- `docs/ia-local.md`.
+- Testes do cliente, dos modos, da segurança e das telas, com um Ollama
+  simulado. Total: 218 testes.
+
+### Pendente
+- Escolher o modelo, que depende do hardware do notebook, e rodar o teste
+  pedagógico com ele.
+
 ## [0.5.0] — 2026-12-18
 
 ### Adicionado

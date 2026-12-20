@@ -76,9 +76,10 @@ describe('App', () => {
     }
   })
 
-  it('o Professor de IA não finge estar conectado', () => {
+  it('o Professor de IA não finge estar conectado', async () => {
     render(<App />)
     goTo('/professor')
-    expect(screen.getByText(/Desconectado/)).toBeInTheDocument()
+    expect(screen.getByText('Verificando a conexão com o Ollama…')).toBeInTheDocument()
+    expect(await screen.findByText(/^Desconectado/)).toBeInTheDocument()
   })
 })

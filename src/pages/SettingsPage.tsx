@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { AiSettingsSection } from '../ai/AiSettingsSection'
 import { Button } from '../components/Button'
 import { PageHeader } from '../components/PageHeader'
-import { PlannedNotice } from '../components/PlannedNotice'
 import { StatusMessage } from '../components/StatusMessage'
 import {
   backupFileName,
@@ -226,14 +226,9 @@ export function SettingsPage() {
   return (
     <>
       <PageHeader title="Configurações" />
+      <AiSettingsSection />
       <BackupSection />
       <StorageSection />
-      <PlannedNotice stage="Etapa 7">
-        <p>
-          Aqui ficará o endereço do computador que executa o Ollama (no Android, "localhost" aponta
-          para o próprio celular, não para o notebook).
-        </p>
-      </PlannedNotice>
       <section className="card">
         <h2 className="card-title">Sobre</h2>
         <p className="muted">
