@@ -3,6 +3,15 @@
 Todas as mudanças relevantes do projeto. Formato baseado em
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [Não lançado]
+
+### Adicionado
+- Pacote para usar o app **sem Node.js**: `npm run empacotar` gera
+  `release/filosofia-vX.Y.Z.zip`. O pacote contém o app pronto e o script
+  `abrir-filosofia.sh`, que serve o app só em `127.0.0.1:8765` usando o Python 3.
+- Automação "Release" (GitHub Actions): ao clicar em *Run workflow*, ela testa,
+  gera o `.zip` e publica a versão na página Releases.
+
 ## [0.6.1] — 2026-12-20
 
 ### Adicionado

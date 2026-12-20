@@ -1,0 +1,40 @@
+name: Release
+
+# Publica uma versão na página Releases.
+# Só roda quando você clica em "Run workflow" (aba Actions > Release).
+# A versão vem do campo "version" do package.json.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - name: Gerar o pacote
+        run: npm run empacotar
+      - name: Publicar a versão
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSAO=$(node -p "require('./package.json').version")
+          if gh release view "v$VERSAO" >/dev/null 2>&1; then
+            echo "A versão v$VERSAO já existe. Aumente a versão no package.json antes."
+            exit 1
+          fi
+          sed "s/VERSAO/$VERSAO/g" .github/release-notes.md > notas.md
+          gh release create "v$VERSAO" "release/filosofia-v$VERSAO.zip" \
+            --title "Filosofia v$VERSAO" \
+            --notes-file notas.md \
+            --prerelease \
+            --target "$GITHUB_SHA"

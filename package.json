@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "teste:ia": "node --experimental-strip-types --no-warnings scripts/teste-pedagogico.ts"
+    "teste:ia": "node --experimental-strip-types --no-warnings scripts/teste-pedagogico.ts",
+    "empacotar": "sh scripts/empacotar.sh"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.2",
